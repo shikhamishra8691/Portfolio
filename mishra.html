@@ -1,0 +1,529 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio - shikha </title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#09121a;
+      --card:#0f1b22;
+      --accent:#00d8ff;
+      --accent-2:#6effd6;
+      --glass: rgba(255,255,255,0.03);
+      --text:#dfeff6;
+      --muted:#9eb1b9;
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,#07121a 0%, #071720 45%, #0b1216 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Layout container */
+    .wrap{
+      width:min(1100px,94%);
+      margin:40px auto;
+    }
+
+    /* NAV */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:36px;
+    }
+    .logo{
+      font-weight:700;
+      letter-spacing:0.4px;
+      color:var(--text);
+      font-size:18px;
+    }
+    nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    nav a:hover{ color:var(--accent); background:rgba(0,216,255,0.03) }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:40px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:28px;
+      border-radius:20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .hero-left h4{ margin:0; color:var(--muted); font-weight:600 }
+    .hero-left h1{ margin:6px 0 10px; font-size:30px; line-height:1.05; letter-spacing:0.2px}
+    .hero-left p{ color:var(--muted); margin:0 0 16px; max-width:60% }
+
+    .cta-row{display:flex; gap:12px; margin-top:16px}
+    .btn{
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:999px;
+      font-weight:700;
+      text-decoration:none;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#00161a;
+      box-shadow:0 6px 18px rgba(0,216,255,0.12);
+    }
+    .btn-ghost{
+      background:transparent; color:var(--accent);
+      border:1px solid rgba(0,216,255,0.09);
+    }
+
+    /* profile circle */
+    .profile-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:360px;
+    }
+    .profile{
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at 30% 20%, rgba(0,216,255,0.12), transparent 20%),
+                 linear-gradient(180deg,#0b1a20,#071017);
+      box-shadow:
+        0 10px 40px rgba(0,0,0,0.6),
+        0 0 30px rgba(0,216,255,0.06) inset;
+      overflow:visible;
+    }
+    .profile::before{
+      content:'';
+      position:absolute;
+      inset:-18px;
+      border-radius:50%;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(0,216,255,0.22), rgba(110,255,214,0.12));
+      filter:blur(18px);
+      z-index:0;
+    }
+    .profile img{
+      width:86%;
+      height:86%;
+      object-fit:cover;
+      border-radius:50%;
+      z-index:2;
+      border:6px solid rgba(0,0,0,0.4);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.6);
+    }
+
+    /* Sections */
+    section{ margin-top:44px }
+    h2.section-title{
+      font-size:28px;
+      text-align:center;
+      margin:0 0 28px;
+      font-weight:800;
+    }
+    h2.section-title span{ color:var(--accent) }
+
+    /* About */
+    .about{
+      display:grid;
+      grid-template-columns:250px 1fr;
+      gap:28px;
+      align-items:center;
+    }
+    .about .mini-profile{
+      width:200px;
+      height:200px;
+      border-radius:50%;
+      overflow:hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      position:relative;
+    }
+    .about .mini-profile img{ width:100%; height:100%; object-fit:cover }
+    .about .about-text p{ color:var(--muted); margin-top:8px }
+
+    /* Services cards */
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      padding:22px;
+      border-radius:14px;
+      min-height:160px;
+      box-shadow: 0 8px 30px rgba(4,18,22,0.6);
+      border:1px solid rgba(0,216,255,0.03);
+    }
+    .card h3{ margin:0 0 8px; color:var(--accent) }
+    .card p{ color:var(--muted); margin:0 0 12px; font-size:14px }
+    .card .small-btn{
+      display:inline-block; padding:8px 12px; border-radius:999px; background:rgba(0,216,255,0.06); color:var(--accent); font-weight:700; text-decoration:none; font-size:13px;
+    }
+
+    /* Skills */
+    .skills{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:28px;
+      align-items:flex-start;
+    }
+
+    /* Left: technical skills list */
+    .tech-list{ background:var(--card); padding:18px; border-radius:14px; border:1px solid rgba(255,255,255,0.02) }
+    .skill-row{ display:flex; align-items:center; gap:14px; margin-bottom:18px }
+    .skill-row .label{ width:90px; color:var(--muted); font-weight:600; font-size:14px }
+    .bar{
+      flex:1;
+      background:rgba(255,255,255,0.025);
+      height:10px;
+      border-radius:999px;
+      position:relative;
+      overflow:hidden;
+    }
+    .bar > i{ position:absolute; left:0; top:0; bottom:0; width:0; border-radius:999px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      box-shadow:0 6px 18px rgba(0,216,255,0.08);
+      transition:width 1000ms cubic-bezier(.2,.9,.3,1);
+    }
+    .skill-row .percent{ width:48px; text-align:right; color:var(--muted); font-weight:700 }
+
+    /* Right: professional circular charts */
+    .pro-charts{ display:flex; flex-direction:column; gap:18px; align-items:center }
+    .circle{
+      width:120px; height:120px; border-radius:50%;
+      display:grid; place-items:center;
+      background: conic-gradient(var(--accent) 0deg, transparent 0deg);
+      position:relative; margin:6px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .circle .inside{ width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:var(--card); color:var(--text); font-weight:800 }
+    .chart-row{ display:flex; gap:16px; align-items:center; justify-content:center }
+
+    /* Projects */
+    .projects{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+    .project-card{ border-radius:10px; overflow:hidden; min-height:120px; background:linear-gradient(180deg,#08141a,#071217); display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.02) }
+    .project-card img{ width:100%; height:100%; object-fit:cover; display:block }
+
+    /* Contact */
+    .contact{ display:grid; grid-template-columns:1fr 360px; gap:22px; align-items:start }
+    .contact p{ color:var(--muted) }
+    form .field{ margin-bottom:12px }
+    input[type=text], input[type=email], textarea{
+      width:100%; padding:12px 14px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.03); color:var(--text);
+      outline:none; resize:vertical;
+    }
+    .submit{
+      display:inline-block; padding:12px 24px; border-radius:999px; border:none; cursor:pointer; font-weight:800;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#00161a; box-shadow:0 8px 30px rgba(0,216,255,0.12);
+    }
+
+    footer{ margin-top:40px; text-align:center; color:var(--muted); font-size:13px; padding-bottom:40px }
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{ grid-template-columns:1fr; text-align:center }
+      .about{ grid-template-columns:1fr }
+      .skills{ grid-template-columns:1fr }
+      .projects{ grid-template-columns:repeat(2,1fr) }
+      .contact{ grid-template-columns:1fr }
+      nav{ display:none }
+    }
+    @media (max-width:520px){
+      .projects{ grid-template-columns:1fr }
+      .profile-wrap{ height:260px }
+      .profile{ width:200px; height:200px }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">Portfolio.</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Project</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero" aria-label="Hero">
+      <div class="hero-left">
+        <h4>Hello, It's Me</h4>
+        <h1>Shikha mishra</h1><small style="font-weight:600;color:var(--accent)">Full Stack Developer</small></h1>
+        <p>I’m a web Designer with extensive experience for over 3 month. Expertise in frontend development, UI/UX design and building interactive websites and apps.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Hire Me</a>
+          <a class="btn btn-ghost" href="#projects">My Work</a>
+        </div>
+      </div>
+
+      <div class="profile-wrap" aria-hidden="false">
+        <div class="profile" title="Profile picture">
+          <!-- Replace src with your image -->
+          <img src="c:\Users\shikh\OneDrive\Pictures\Shikha Mishra.jpg" alt="Shikha MIshra">
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="about">
+        <div class="mini-profile">
+          <img src="c:\Users\shikh\OneDrive\Pictures\Shikha Mishra.jpg" alt="Shikha Mishra">
+          
+        </div>
+        <div class="about-text">
+          <h3 style="margin:0;color:var(--accent)">Full Stack Developer</h3>
+          <p>Hi, I'm Shikha Mishra, a passionate and creative individual with a keen interest in UI/UX Design, Web Development, and modern digital experiences. I love turning ideas into clean, functional, and visually appealing designs that make a real impact.
+
+I enjoy learning new technologies, improving my skills every day, and exploring innovative ways to solve real-world problems through design and code. My goal is to create digital products that are not only beautiful but also meaningful and user-friendly.
+
+When I’m not designing or coding, you’ll probably find me exploring new design trends, listening to music, or brainstorming fresh ideas for my next project.</p>
+
+
+
+
+          <p style="margin-top:8px;color:var(--muted)">I enjoy turning complex problems into simple, beautiful and intuitive designs. When I'm not coding, I like to explore UI trends and experiment with animation & micro-interactions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2 class="section-title">My <span>Services</span></h2>
+      <div class="services">
+        <div class="card">
+          <h3>UI/UX Design</h3>
+          <p>Create user-centered designs & wireframes, design systems & prototypes for web and mobile.</p>
+          <a class="small-btn" href="#projects">Read More</a>
+        </div>
+        <div class="card">
+          <h3>Web Development</h3>
+          <p>Building responsive, accessible and fast websites using modern JavaScript frameworks and tools.</p>
+          <a class="small-btn" href="#projects">Read More</a>
+        </div>
+        <div class="card">
+          <h3>App Design</h3>
+          <p>Designing intuitive mobile experiences and converting them into working applications.</p>
+          <a class="small-btn" href="#projects">Read More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">My <span>Skills</span></h2>
+      <div class="skills">
+        <!-- left -->
+        <div class="tech-list">
+          <div class="skill-row">
+            <div class="label">HTML</div>
+            <div class="bar" data-target="90"><i></i></div>
+            <div class="percent">90%</div>
+          </div>
+          <div class="skill-row">
+            <div class="label">CSS</div>
+            <div class="bar" data-target="85"><i></i></div>
+            <div class="percent">85%</div>
+          </div>
+          <div class="skill-row">
+            <div class="label">JavaScript</div>
+            <div class="bar" data-target="75"><i></i></div>
+            <div class="percent">75%</div>
+          </div>
+          <div class="skill-row">
+            <div class="label">React</div>
+            <div class="bar" data-target="78"><i></i></div>
+            <div class="percent">78%</div>
+          </div>
+        </div>
+
+        <!-- right -->
+        <div>
+          <div style="text-align:center;color:var(--muted); margin-bottom:8px; font-weight:700">Professional Skills</div>
+          <div class="chart-row">
+            <div class="circle" data-value="90"><div class="inside">90%</div></div>
+            <div class="circle" data-value="85"><div class="inside">85%</div></div>
+            <div class="circle" data-value="72"><div class="inside">72%</div></div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:18px;color:var(--muted); margin-top:8px; font-size:13px">
+            <div style="text-align:center">Communication</div>
+            <div style="text-align:center">Problem Solving</div>
+            <div style="text-align:center">Time Mgmt</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Latest <span>Project</span></h2>
+      <div class="projects" style="margin-top:18px">
+        <div class="project-card"><img src="c:\Users\shikh\OneDrive\Pictures\FIRST PHOTO.jpg" alt="UI/UX"></div>
+        <div class="project-card"><img src="c:\Users\shikh\OneDrive\Pictures\website.jpg" alt="Webside"></div>
+        <div class="project-card"><img src="c:\Users\shikh\OneDrive\Pictures\easy and quick.jpg" alt="Easy ana Quick Learn"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <div class="contact">
+        <div>
+          <h3 style="margin-top:0">Let's Work Together</h3>
+          <p>Got a project or opportunity? I’m available for freelance or full-time roles. Send a message and I’ll get back to you as soon as possible.</p>
+          <p style="margin-top:18px"><strong>Email:</strong> shakhimishra0268@gmail.com<br>
+            <br>
+             <br><strong>Phone:</strong> +6306548785<br>
+            
+            
+             
+          </p>
+        </div>
+
+        <div>
+          <form id="contactForm" novalidate>
+            <div class="field"><input type="text" id="name" placeholder=" Shikha" required></div>
+            <div class="field"><input type="email" id="email" placeholder=" shikhamishra0268@gmail.com  " required></div>
+            <div class="field"><input type="text" id="subject" placeholder="portfolio"></div>
+            <div class="field"><textarea id="message" rows="5" placeholder="I’m a passionate designer and developer focused on creating modern, user-friendly, and visually appealing digital experiences that inspire creativity."></textarea></div>
+            <div style="text-align:right"><button class="submit" type="submit">Submit</button></div>
+            <div id="formMsg" style="margin-top:10px;color:var(--accent);display:none"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Shikha — Built with ❤️</footer>
+
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Animate skill bars when visible */
+    const bars = document.querySelectorAll('.bar');
+    const circles = document.querySelectorAll('.circle');
+
+    function animateBars() {
+      bars.forEach(bar=>{
+        const i = bar.querySelector('i');
+        const target = parseInt(bar.getAttribute('data-target')) || 0;
+        // set width percentage
+        i.style.width = target + '%';
+      });
+    }
+
+    function animateCircles() {
+      circles.forEach(c=>{
+        const val = parseInt(c.getAttribute('data-value')) || 0;
+        // compute degrees for conic-gradient
+        const deg = val / 100 * 360;
+        c.style.background = 'conic-gradient(var(--accent) 0deg ' + deg + 'deg, rgba(255,255,255,0.03) ' + deg + 'deg 360deg)';
+        // also update inside text (already present)
+        const inside = c.querySelector('.inside');
+        if(inside) inside.textContent = val + '%';
+      });
+    }
+
+    // IntersectionObserver to animate when section in view
+    const skillsSection = document.getElementById('skills');
+    if(window.IntersectionObserver){
+      const io = new IntersectionObserver((entries, obs)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            animateBars();
+            animateCircles();
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.25});
+      if(skillsSection) io.observe(skillsSection);
+    } else {
+      // fallback
+      animateBars(); animateCircles();
+    }
+
+    /* smooth anchor scrolling */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    /* basic contact form validation (demo only) */
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email){
+        formMsg.style.display = 'block';
+        formMsg.style.color = '#ff8b8b';
+        formMsg.textContent = 'please enter a valid email.';
+        return;
+      }
+      // naive email check
+      if(!/^\S+@\S+\.\S+$/.test(email)){
+        formMsg.style.display = 'block';
+        formMsg.style.color = '#ff8b8b';
+        formMsg.textContent = 'Please enter a valid email.';
+        return;
+      }
+      // simulate success
+      formMsg.style.display = 'block';
+      formMsg.style.color = 'var(--accent)';
+      formMsg.textContent = 'Thanks — message sent (demo).';
+      form.reset();
+
+      // In real site, here you would send data to server via fetch/ajax.
+    });
+  </script>
+</body>
+</html>
